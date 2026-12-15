@@ -55,7 +55,7 @@ Live streaming of readings is not supported.
 
 | Library | Why | Install |
 |---|---|---|
-| `hidapi` | Talks to USB HID devices on Windows, macOS and Linux. Imported as `hid`. | `py -m pip install hidapi` |
+| `hidapi` | Talks to USB HID devices on Windows, macOS and Linux. Imported as `hid`; on Linux its `hidraw` module is used. | `py -m pip install hidapi` |
 | `pyinstaller` | Optional. Only needed to build a stand-alone `.exe` with `build_exe.bat`. | `py -m pip install pyinstaller` |
 
 Everything else comes with Python. You can also install from the requirements file:
@@ -113,6 +113,9 @@ Options:
 
 On Linux, your user needs permission to open the device.
 pulseoxdl's [udev rule](https://codeberg.org/klimd/pulseoxdl/src/branch/master/udev) does this, or run the script with `sudo`.
+The rule grants access to `/dev/hidrawN`, so on Linux the script opens the device through hidapi's `hidraw` module.
+hidapi's `hid` module uses libusb there and opens `/dev/bus/usb/…`, which only root may do
+("Could not open the oximeter: open failed").
 
 ### Stand-alone Windows program
 

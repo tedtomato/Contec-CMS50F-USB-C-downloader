@@ -87,7 +87,15 @@ def hexs(data):
 class HidTransport:
     def __init__(self, log=None):
         try:
-            import hid  # pip install hidapi
+            # On Linux prefer the hidraw backend: it opens /dev/hidrawN, which
+            # the udev rule grants to plugdev; the libusb backend needs root.
+            if sys.platform.startswith("linux"):
+                try:
+                    import hidraw as hid
+                except ImportError:
+                    import hid
+            else:
+                import hid  # pip install hidapi
         except ImportError:
             raise DeviceError(
                 "The 'hidapi' Python package is missing. Install it with:\n"
